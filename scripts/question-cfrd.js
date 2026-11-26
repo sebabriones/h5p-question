@@ -52,6 +52,8 @@ H5P.QuestionCFRD = (function ($, EventDispatcher, JoubelUI) {
     var buttonsPrePopupFooterReserve = '';
     var BUTTONS_SECTION_FALLBACK_MIN_HEIGHT = '3.14286em';
     var SCOREBAR_ROW_FALLBACK_MIN_HEIGHT = '4em';
+    // Must stay in sync with section reveal/hide CSS in question-cfrd.css.
+    var SECTION_TRANSITION_MS = 320;
 
     // Keeps track of initialization of question
     var initialized = false;
@@ -762,7 +764,7 @@ H5P.QuestionCFRD = (function ($, EventDispatcher, JoubelUI) {
         showSection(sections.buttons);
 
         // Resize buttons after resizing button section
-        setTimeout(resizeButtons, 150);
+        setTimeout(resizeButtons, SECTION_TRANSITION_MS);
       }
       return h;
     };
@@ -1177,7 +1179,7 @@ H5P.QuestionCFRD = (function ($, EventDispatcher, JoubelUI) {
         }
       }
 
-      var animationTimer = 150;
+      var animationTimer = SECTION_TRANSITION_MS;
       if (sections.feedback && sections.feedback.$element.hasClass('h5p-question-popup')) {
         animationTimer = 0;
       }
@@ -1511,7 +1513,7 @@ H5P.QuestionCFRD = (function ($, EventDispatcher, JoubelUI) {
         if (!section.isVisible) {
           section.$element.removeClass('h5p-question-visible');
         }
-      }, 150);
+      }, SECTION_TRANSITION_MS);
     };
 
     /**
@@ -1870,7 +1872,7 @@ H5P.QuestionCFRD = (function ($, EventDispatcher, JoubelUI) {
           }
           sectionsIsTransitioning = false;
           scoreBar.setScore(0);
-        }, 150);
+        }, SECTION_TRANSITION_MS);
 
         if ($wrapper) {
           $wrapper.find('.h5p-question-feedback-tail').remove();
@@ -2088,7 +2090,7 @@ H5P.QuestionCFRD = (function ($, EventDispatcher, JoubelUI) {
             sectionsIsTransitioning = false;
             self.trigger('resize');
             scoreBar.setScore(score);
-          }, 150);
+          }, SECTION_TRANSITION_MS);
         }, 0);
       }
 
@@ -2115,7 +2117,7 @@ H5P.QuestionCFRD = (function ($, EventDispatcher, JoubelUI) {
         setElementHeight(sections.feedback.$element);
 
         // Need to trigger resize when feedback has finished transitioning
-        setTimeout(self.trigger.bind(self, 'resize'), 150);
+        setTimeout(self.trigger.bind(self, 'resize'), SECTION_TRANSITION_MS);
       }
 
       return self;
